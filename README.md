@@ -1,4 +1,4 @@
-# ClinicaCitasAPI
+# ClinicaCitasAPI - Grupo 8
 
 **Institución:** Zegel - Escuela de Tecnología  
 **Unidad Didáctica:** Desarrollo de Servicios Web  
