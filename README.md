@@ -10,9 +10,9 @@
 
 | Integrante | Rol en el proyecto |
 | :--- | :--- |
-| [Victor Virrueta] | Modelado de clases (POO), DTOs con validaciones y configuración de repositorio |
-| [Walter Alvarez] | Lógica de negocio, persistencia en memoria y middleware de excepciones |
-| [Diego Salas] | Controladores REST, documentación técnica y pruebas funcionales en Postman |
+| Victor Virrueta | Modelado de clases (POO), DTOs con validaciones y configuración de repositorio |
+| Walter Alvarez | Lógica de negocio, persistencia en memoria y middleware de excepciones |
+| Diego Salas | Controladores REST, documentación técnica y pruebas funcionales en Postman |
 
 ---
 
@@ -73,7 +73,7 @@ dotnet build
 dotnet run
 ```
 
-*(Opcional: usa `dotnet watch run` si deseas recarga automática al editar el código).*
+*(Usar `dotnet watch run` si deseas recarga automática al editar el código).*
 
 ### Acceso a la Documentación Interactiva
 
