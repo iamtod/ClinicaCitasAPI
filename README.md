@@ -1,14 +1,26 @@
 # ClinicaCitasAPI
 
-API RESTful desarrollada en C# con .NET Core para gestionar las citas médicas de una clínica privada. Permite registrar, consultar, actualizar y cancelar citas de manera ordenada mediante una arquitectura en capas, validaciones de entrada, manejo centralizado de excepciones y persistencia simulada en memoria.
+**Institución:** Zegel - Escuela de Tecnología  
+**Unidad Didáctica:** Desarrollo de Servicios Web  
+**Evaluación:** Evaluación Parcial  
+**Docente:** Felix Contreras 
+**Fecha:** Diciembre 2026  
 
-## Tecnologías utilizadas
+### Integrantes del equipo
 
-- C# y .NET Core (ASP.NET Core Web API)
-- OpenAPI y Scalar (documentación interactiva en el navegador)
-- Postman (pruebas funcionales)
+| Integrante | Rol en el proyecto |
+| :--- | :--- |
+| [Victor Virrueta] | Modelado de clases (POO), DTOs con validaciones y configuración de repositorio |
+| [Walter Alvarez] | Lógica de negocio, persistencia en memoria y middleware de excepciones |
+| [Diego Salas] | Controladores REST, documentación técnica y pruebas funcionales en Postman |
 
-## Estructura del proyecto
+---
+
+Web API RESTful desarrollada en **C# / .NET Core** bajo una arquitectura por capas desacopladas (`Controllers`, `Services`, `Models`, `DTOs`, `Middlewares`, `Exceptions`), persistencia simulada en memoria mediante inyección de dependencias (`Singleton`), manejo global de errores con respuestas estandarizadas (`ApiResponse`) y documentación interactiva con **OpenAPI + Scalar**.
+
+---
+
+## 1. Arquitectura y Estructura del Proyecto
 
 ```text
 ClinicaCitasAPI/
@@ -16,85 +28,80 @@ ClinicaCitasAPI/
 │   └── CitasController.cs          # Endpoints RESTful (GET, POST, PUT, DELETE)
 ├── DTOs/
 │   ├── ApiResponse.cs              # Formato estandarizado de respuestas JSON
-│   └── CrearCitaDto.cs             # Objeto de transferencia con Data Annotations
+│   └── CrearCitaDto.cs             # DTO de entrada con validaciones (Data Annotations)
 ├── Exceptions/
-│   └── BusinessException.cs        # Excepción personalizada para reglas de negocio
+│   └── BusinessException.cs        # Excepción tipada para reglas de negocio con código HTTP
 ├── Middlewares/
-│   └── ExceptionMiddleware.cs      # Manejo centralizado de errores
+│   └── ExceptionMiddleware.cs      # Interceptor global de errores (400, 404, 409, 500)
 ├── Models/
-│   ├── Persona.cs                  # Clase base abstracta
-│   ├── Paciente.cs                 # Hereda de Persona
-│   ├── Medico.cs                   # Hereda de Persona
-│   └── Cita.cs                     # Entidad principal de cita médica
+│   ├── Persona.cs                  # Clase base abstracta (Herencia y encapsulamiento)
+│   ├── Paciente.cs                 # Hereda de Persona con datos propios del paciente
+│   ├── Medico.cs                   # Hereda de Persona con especialidad y colegiatura
+│   └── Cita.cs                     # Entidad principal de gestión de citas médicas
 ├── Services/
 │   ├── Interfaces/
-│   │   └── ICitaService.cs         # Contrato del servicio
-│   └── CitaService.cs              # Lógica de negocio y lista en memoria
-├── Program.cs                      # Configuración de servicios y pipeline HTTP
-└── README.md
+│   │   └── ICitaService.cs         # Contrato del servicio (Abstracción)
+│   └── CitaService.cs              # Lógica de negocio, reglas y lista en memoria
+├── Properties/
+│   └── launchSettings.json         # Configuración de ejecución local (Puerto 5059)
+├── Program.cs                      # Configuración IoC (Singleton), pipeline HTTP y Scalar
+└── README.md                       # Documentación técnica del proyecto
 ```
 
-## Requisitos previos
+---
 
-- .NET SDK 9.0 o superior
-- Git
-- Visual Studio Code (recomendado con la extensión C# Dev Kit)
-- Postman (para ejecutar las pruebas funcionales)
+## 2. Requisitos Previos
 
-## Instalación y ejecución
+* .NET SDK 9.0 o superior instalado.
+* Visual Studio Code (recomendado con la extensión **C# Dev Kit**) o Visual Studio.
+* Git (para clonar el repositorio).
+* Postman (para ejecutar y evidenciar las pruebas funcionales).
 
-Sigue estos pasos desde una terminal (PowerShell, CMD o bash):
+---
 
-1. Clonar el repositorio:
-   ```bash
-   git clone <URL_DEL_REPOSITORIO>
-   ```
+## 3. Ejecución del Proyecto
 
-2. Ingresar a la carpeta del proyecto:
-   ```bash
-   cd ClinicaCitasAPI
-   ```
+### Opción A: Desde Terminal (.NET CLI)
 
-3. Restaurar las dependencias del proyecto:
-   ```bash
-   dotnet restore
-   ```
+Ubicado en la carpeta `ClinicaCitasAPI`, ejecuta los siguientes comandos:
 
-4. Ejecutar la aplicación:
-   ```bash
-   dotnet run
-   ```
+```powershell
+git clone <URL_DEL_REPOSITORIO>
+cd ClinicaCitasAPI
+dotnet restore
+dotnet build
+dotnet run
+```
 
-5. Verificar en la consola el puerto asignado (por ejemplo, `http://localhost:5059`).
+*(Opcional: usa `dotnet watch run` si deseas recarga automática al editar el código).*
 
-6. Abrir la documentación interactiva en el navegador:
-   ```text
-   http://localhost:5059/scalar/v1
-   ```
+### Acceso a la Documentación Interactiva
 
-## Comportamiento de la API
+Una vez iniciado el servidor en el puerto `5059`:
 
-- **Persistencia en memoria:** Los datos se almacenan en una colección `List<Cita>` registrada como servicio `Singleton` en `Program.cs`. Esto permite conservar los registros durante toda la ejecución sin requerir una base de datos externa. Al iniciar, la API precarga una cita de ejemplo con `Id = 1`.
-- **Validaciones:** Los datos enviados en `POST` y `PUT` se validan automáticamente con anotaciones (`[Required]`, `[Range]`, `[StringLength]`). Adicionalmente, la capa de servicio impide registrar citas en fechas pasadas o asignar dos citas al mismo médico en el mismo horario.
-- **Respuestas y errores:** Todas las respuestas siguen la estructura `ApiResponse` (`exito`, `mensaje`, `datos`). Cualquier error de negocio o excepción no controlada es interceptado por `ExceptionMiddleware` y devuelto con el código de estado HTTP correspondiente (`400`, `404`, `409` o `500`).
+* **Portal Interactivo Scalar:** `http://localhost:5059/scalar/v1`
+* **Especificación OpenAPI (JSON):** `http://localhost:5059/openapi/v1.json`
+* **Endpoint base de la API:** `http://localhost:5059/api/Citas`
 
-## Endpoints disponibles
+---
 
-URL base local: `http://localhost:5059`
+## 4. Endpoints Principales y Semántica HTTP
 
-| Método | Ruta | Descripción | Códigos HTTP |
+El controlador `CitasController` implementa las operaciones estándar REST bajo la ruta base `/api/Citas`:
+
+| Método | Ruta | Descripción | Códigos de Respuesta |
 | :--- | :--- | :--- | :--- |
-| GET | `/api/Citas` | Lista todas las citas registradas | 200 |
-| GET | `/api/Citas/{id}` | Obtiene una cita específica por su ID | 200, 404 |
-| POST | `/api/Citas` | Registra una nueva cita médica | 201, 400, 409 |
-| PUT | `/api/Citas/{id}` | Actualiza los datos de una cita existente | 200, 400, 404 |
-| DELETE | `/api/Citas/{id}` | Elimina una cita por su ID | 204, 404 |
+| `GET` | `/api/Citas` | Lista todas las citas médicas almacenadas en memoria | `200 OK` |
+| `GET` | `/api/Citas/{id}` | Obtiene el detalle de una cita específica por su ID | `200 OK`, `404 Not Found` |
+| `POST` | `/api/Citas` | Registra una nueva cita validando DTO y reglas de negocio | `201 Created`, `400 Bad Request`, `409 Conflict` |
+| `PUT` | `/api/Citas/{id}` | Actualiza los datos de una cita existente en memoria | `200 OK`, `400 Bad Request`, `404 Not Found` |
+| `DELETE` | `/api/Citas/{id}` | Elimina una cita médica registrada por su ID | `204 No Content`, `404 Not Found` |
 
-## Ejemplos de uso
+### Ejemplos de Uso
 
-### 1. Registrar una cita (`POST /api/Citas`)
+**1. Registrar una nueva cita (`POST /api/Citas`)**
 
-Cuerpo de la solicitud (JSON):
+Solicitud (JSON):
 ```json
 {
   "pacienteId": 2,
@@ -104,7 +111,7 @@ Cuerpo de la solicitud (JSON):
 }
 ```
 
-Respuesta exitosa (`201 Created`):
+Respuesta (`201 Created`):
 ```json
 {
   "exito": true,
@@ -120,21 +127,9 @@ Respuesta exitosa (`201 Created`):
 }
 ```
 
-### 2. Actualizar una cita (`PUT /api/Citas/2`)
+**2. Consulta de recurso inexistente (`GET /api/Citas/999`)**
 
-Cuerpo de la solicitud (JSON):
-```json
-{
-  "pacienteId": 2,
-  "medicoId": 1,
-  "fechaHora": "2026-12-10T11:00:00",
-  "motivo": "Control de cardiología reprogramado"
-}
-```
-
-### 3. Consulta de recurso inexistente (`GET /api/Citas/999`)
-
-Respuesta controlada por `ExceptionMiddleware` (`404 Not Found`):
+Respuesta controlada por el middleware (`404 Not Found`):
 ```json
 {
   "Exito": false,
@@ -143,26 +138,43 @@ Respuesta controlada por `ExceptionMiddleware` (`404 Not Found`):
 }
 ```
 
-## Pruebas funcionales
+---
 
-Las pruebas funcionales se pueden ejecutar de dos maneras:
+## 5. Reglas de Negocio y Manejo de Excepciones
 
-1. **Con Scalar:** Abrir `http://localhost:5059/scalar/v1`, seleccionar el endpoint deseado y presionar `Test Request`.
-2. **Con Postman:** Configurar peticiones hacia `http://localhost:5059/api/Citas` enviando el encabezado `Content-Type: application/json` en las solicitudes `POST` y `PUT`.
+El sistema implementa validaciones de formato en `CrearCitaDto` (Data Annotations) y reglas de negocio directamente en `CitaService`:
 
-Casos de prueba recomendados para validar el funcionamiento completo:
-- `GET /api/Citas` para verificar el registro inicial precargado.
-- `POST /api/Citas` con datos válidos (esperado: `201 Created`).
-- `POST /api/Citas` con un motivo menor a 5 caracteres o una fecha pasada (esperado: `400 Bad Request`).
-- `GET /api/Citas/999` para comprobar el manejo centralizado de errores (esperado: `404 Not Found`).
-- `PUT /api/Citas/2` para verificar la actualización en memoria (esperado: `200 OK`).
-- `DELETE /api/Citas/2` para confirmar la eliminación del registro (esperado: `204 No Content`).
+1. **RN01 — Integridad de Datos Obligatorios:** `PacienteId` y `MedicoId` deben ser enteros positivos (`[Range(1, int.MaxValue)]`), `FechaHora` es obligatoria y `Motivo` debe tener entre 5 y 200 caracteres (`[StringLength]`) -> `400 Bad Request`.
+2. **RN02 — Vigencia de Fecha:** No se permite registrar citas con una fecha y hora igual o anterior al momento actual del servidor (`FechaHora <= DateTime.Now`) -> `400 Bad Request`.
+3. **RN03 — Prevención de Cruces de Horario:** Un médico no puede tener dos citas activas (con estado distinto a `"Cancelada"`) programadas en la misma fecha y hora -> `409 Conflict`.
+4. **RN04 — Existencia del Recurso:** Cualquier operación de consulta (`GET`), actualización (`PUT`) o eliminación (`DELETE`) sobre un identificador inexistente detiene el flujo -> `404 Not Found`.
 
-## Equipo de desarrollo
+### Middleware Global (`ExceptionMiddleware`)
 
-- Integrantes:
-- Alvarez Franco, Walter
+Todas las excepciones de negocio (`BusinessException`) y errores no controlados del servidor (`500 Internal Server Error`) son interceptados de forma centralizada por `ExceptionMiddleware`. El middleware retorna siempre una respuesta JSON consistente con la estructura `ApiResponse<object>` (`Exito`, `Mensaje`, `Datos`) y el código HTTP correspondiente, ocultando cualquier *Stack Trace* interno al cliente.
 
-- Virrueta Diaz, Victor
+---
 
-GitHub: https://github.com/iamtod/ClinicaCitasAPI
+## 6. Datos de Prueba Precargados (`CitaService`)
+
+Al iniciar la aplicación, `CitaService` (registrado como `Singleton` en `Program.cs`) inicializa la colección en memoria `List<Cita>` con un registro semilla y un contador autoincremental (`_nextId`) para simular el comportamiento de una base de datos real:
+
+| Entidad | Cantidad inicial | Rango de IDs | Observaciones |
+| :--- | :--- | :--- | :--- |
+| `Cita` | 1 | `1` | Cita precargada para el día siguiente (`DateTime.Now.AddDays(1)`), `PacienteId: 1`, `MedicoId: 1`, motivo `"Consulta general de control"`, estado `"Programada"`. |
+
+---
+
+## 7. Pruebas Funcionales
+
+Las pruebas del sistema pueden ejecutarse desde **Scalar** (`http://localhost:5059/scalar/v1`) o mediante **Postman** (enviando el encabezado `Content-Type: application/json` en las peticiones `POST` y `PUT`).
+
+Flujo de pruebas recomendado para evidenciar el funcionamiento completo:
+
+1. `GET /api/Citas` -> Verifica la carga inicial en memoria (`200 OK`).
+2. `POST /api/Citas` -> Registra una nueva cita con fecha futura y motivo válido (`201 Created`).
+3. `GET /api/Citas/2` -> Consulta la cita recién creada por su ID (`200 OK`).
+4. `PUT /api/Citas/2` -> Actualiza el horario o motivo de la cita (`200 OK`).
+5. `POST /api/Citas` (caso de error) -> Envía una fecha pasada o un motivo menor a 5 caracteres (`400 Bad Request`) o un horario ya ocupado por el mismo médico (`409 Conflict`).
+6. `GET /api/Citas/999` (caso de error) -> Comprueba la respuesta centralizada del `ExceptionMiddleware` (`404 Not Found`).
+7. `DELETE /api/Citas/2` -> Elimina el registro de la lista en memoria (`204 No Content`).
