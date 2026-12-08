@@ -3,16 +3,16 @@
 **Institución:** Zegel - Escuela de Tecnología  
 **Unidad Didáctica:** Desarrollo de Servicios Web  
 **Evaluación:** Evaluación Parcial  
-**Docente:** Felix Contreras 
+**Docente:** Contreras Martínez, Rafael Félix
 **Fecha:** Diciembre 2026  
 
 ### Integrantes del equipo
 
 | Integrante | Rol en el proyecto |
 | :--- | :--- |
-| Victor Virrueta | Modelado de clases (POO), DTOs con validaciones y configuración de repositorio |
-| Walter Alvarez | Lógica de negocio, persistencia en memoria y middleware de excepciones |
-| Diego Salas | Controladores REST, documentación técnica y pruebas funcionales en Postman |
+| Virrueta Diaz, Victor Joel | Modelado de clases (POO), DTOs con validaciones y configuración de repositorio |
+| Alvarez Franco, Walter Santiago | Lógica de negocio, persistencia en memoria y middleware de excepciones |
+| Salas Gonzales, Diego Alberto| Controladores REST, documentación técnica y pruebas funcionales en Postman |
 
 ---
 
